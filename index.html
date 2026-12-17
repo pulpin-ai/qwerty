@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Optimización no lineal — Cauchy · Newton · Lagrange</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/mathjs@15.3.0/lib/browser/math.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"></script>
+  <script src="solver.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <aside class="lateral">
+    <h1>Optimización<br>no lineal</h1>
+    <nav id="ejercicios" aria-label="Ejercicios"></nav>
+  </aside>
+
+  <main>
+    <section class="panel problema">
+      <form id="form" autocomplete="off">
+        <div class="metodos" role="radiogroup" aria-label="Método">
+          <label><input type="radio" name="metodo" value="cauchy" checked><span>Cauchy</span></label>
+          <label><input type="radio" name="metodo" value="newton"><span>Newton</span></label>
+          <label><input type="radio" name="metodo" value="lagrange"><span>Lagrange</span></label>
+        </div>
+
+        <div class="campos">
+          <label class="ancho">f(x) <input name="f" spellcheck="false"></label>
+          <label class="ancho solo-lagrange">g(x) = 0 <input name="g" spellcheck="false"></label>
+          <label>variables <input name="vars" value="x1, x2" spellcheck="false"></label>
+          <label class="solo-iter">x₀ <input name="x0" value="0, 0"></label>
+          <label class="solo-iter">máx. iteraciones <input name="maxIter" type="number" min="1" value="3"></label>
+          <label class="solo-iter">ε (‖∇f‖ ≤ ε) <input name="eps" value="0"></label>
+          <label class="solo-lagrange">buscar
+            <select name="tipo">
+              <option value="min">mínimo</option>
+              <option value="max">máximo</option>
+              <option value="ambos">mínimo y máximo</option>
+            </select>
+          </label>
+          <label class="solo-lagrange">dominio <input name="dominio" placeholder="x > 0 and y > 0" spellcheck="false"></label>
+          <label>rango eje 1 <input name="xlim" placeholder="auto"></label>
+          <label>rango eje 2 <input name="ylim" placeholder="auto"></label>
+        </div>
+        <div class="acciones">
+          <div id="vista-f" class="vista-f" aria-live="polite"></div>
+          <button type="submit">Resolver</button>
+        </div>
+        <p class="ayuda">Sintaxis de math.js: <code>x1^2</code>, <code>exp(x)</code>, <code>log(x)</code> (natural), <code>sqrt(x)</code>, <code>cos(y)</code>, <code>3/2*x</code>.</p>
+      </form>
+      <p id="error" class="error" role="alert" hidden></p>
+    </section>
+
+    <section id="resultado" hidden>
+      <div id="resumen" class="resumen"></div>
+
+      <div class="graficas">
+        <figure class="panel">
+          <figcaption>Curvas de nivel en ℝ² <span class="nota">pasa el cursor sobre los puntos</span></figcaption>
+          <div class="lienzo alto"><canvas id="g-contorno"></canvas></div>
+          <div id="barra" class="barra"></div>
+        </figure>
+        <figure class="panel">
+          <figcaption>Superficie en ℝ³ <span class="nota">arrastra para girar · doble clic para reiniciar</span></figcaption>
+          <div class="lienzo alto"><canvas id="g-3d" class="g3d"></canvas></div>
+          <p class="nota pie">La superficie se recorta en el percentil 92 de f para que se lea la zona del óptimo.</p>
+        </figure>
+      </div>
+
+      <div id="secundarias" class="graficas tres"></div>
+
+      <section class="panel pasos">
+        <h2>Paso a paso</h2>
+        <div id="pasos"></div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
